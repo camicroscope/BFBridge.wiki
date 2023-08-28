@@ -30,3 +30,17 @@ can be used to print any exception Java code raises. However BFBridge functions 
 Just after a BFBridge function returns a negative value, `bf_get_error_convenience` may be used to retrieve an error message. This is different from a JVM error.
 
 For JVM errors, which are fatal and result in detailed heap and stack description for multiple threads, please see the [debugging section in README.md](https://github.com/camicroscope/BFBridge/blob/master/README.md#debugging)
+
+## Classpath and cachedir
+
+The cachedir is a directory where BioFormats will cache the readers for files so that opening them the next time will be faster. It should be replaced after updating Java, which is equivalent to the recompiling of the Dockerfile after updating the Java install link, so no action is necessary.
+
+Please see `https://github.com/camicroscope/image-decoders/wiki/Current-structure-used-in-caMicroscope-Dockerfiles` for "classpath".
+
+# Python
+
+Requires the environment variables `BFBRIDGE_CLASSPATH` and `BFBRIDGE_CACHEDIR` to be set. (To improve this, we should add args for these and try the env variables only if these args are none).
+
+The Python class `BFBridgeThread` can be reinstantiated in the same thread (but reusing it is more efficient) and it handles reference counting so that if one instance is deleted, the thread is not detached until the other instances in the same thread are all detached.
+
+One thing to note is that `BFBridgeInstance` methods that return a number will pass on the negative number if that was what they received instead of raising an exception.
