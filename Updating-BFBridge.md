@@ -1,0 +1,2 @@
+- Please make a new Git tag such as "v0.16". The easiest way to do this is to go to "Releases" on GitHub and clicking on "Choose a tag" to name the new tag, then click on "Publish release"
+- Then please update the BFBridge tag in install_bfbridge.sh in the image-decoders repository https://github.com/camicroscope/image-decoders/tree/main
